@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+      html {
+        background: #09090b;
+      }
+    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mega Infocom — Dhrumil Kothari</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="gsap.min.js"></script>
+    <script defer src="lenis.min.js"></script>
+    <script defer src="textures.js"></script>
+    <script defer src="ribbon.js"></script>
+    <script defer src="three.min.js"></script>
+    <script defer src="workspace.js"></script>
+    <link rel="stylesheet" href="mega.css" />
+    <script defer src="mega-geometry.js"></script>
+    <script defer src="mega-renderer.js"></script>
+    <script defer src="mega.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <path
+          id="monogram"
+          d="M0 59 Q0 56 3 56 H20 Q28 56 34 49 L72 7 Q78 0 86 0 H94 Q104 0 104 10 V52 Q104 56 108 56 Q116 56 123 48 L160 7 Q166 0 175 0 H183 Q193 0 193 10 V53 Q193 56 196 56 H227 Q230 56 230 59 V92 Q230 116 205 116 H188 Q185 116 185 113 V67 Q185 58 177 64 L142 103 Q131 116 113 116 H99 Q96 116 96 113 V67 Q96 58 88 64 L53 103 Q42 116 24 116 H3 Q0 116 0 113 Z"
+        />
+      </defs>
+    </svg>
+    <div id="curtain">
+      <output aria-hidden="true"
+        ><span>0</span><span>0</span><span>0</span></output
+      >
+    </div>
+    <svg id="brand" aria-hidden="true" viewBox="0 0 230 116">
+      <rect id="seed" x="0" y="76" width="32" height="20" rx="3" />
+      <mask id="draw">
+        <path
+          pathLength="1"
+          d="M-15 86 H24 L76 30 V86 H116 L164 30 V86 H245"
+          stroke="white"
+          stroke-width="80"
+          stroke-linejoin="round"
+          fill="none"
+          stroke-dasharray="1"
+          stroke-dashoffset="1"
+        />
+      </mask>
+      <use href="#monogram" mask="url(#draw)" />
+    </svg>
+    <div id="mega-space">
+      <div id="mega" role="region" aria-label="Mega Infocom introduction">
+        <div class="studio-black"></div>
+        <div class="pool"></div>
+        <canvas id="chrome" aria-hidden="true"></canvas>
+        <svg
+          class="metal-backup"
+          hidden
+          aria-hidden="true"
+          viewBox="0 0 230 116"
+        >
+          <use href="#monogram" />
+        </svg>
+        <div class="mega-top">
+          <strong>Mega Infocom</strong>
+          <button class="skip">Skip Intro ↘</button>
+        </div>
+        <div class="landing">
+          <button id="metal" aria-label="Discover our vision"></button>
+          <button class="discover">
+            <span>Hold to discover</span><small>Our vision</small>
+          </button>
+          <div class="mega-base">
+            <span
+              >Independent Creative Studio<br />Design &amp; Development</span
+            >
+            <button>Scroll to explore ↓</button>
+          </div>
+        </div>
+        <div id="vision" inert>
+          <div class="vision-page">
+            <small>01 / OUR VISION</small>
+            <h2>Good design<br />shouldn't be<br />a luxury.</h2>
+            <p>
+              We believe every ambitious business deserves a website that makes
+              people stop, explore and remember. Exceptional digital experiences
+              should be within reach, whatever the size of your business.
+            </p>
+          </div>
+          <div class="vision-page">
+            <small>02 / OUR APPROACH</small>
+            <h2>Make them<br />feel something.</h2>
+            <p>
+              A little curiosity. An unexpected interaction. A reason to stay.
+              We bring design, motion and development together to turn ordinary
+              visits into memorable experiences.
+            </p>
+          </div>
+          <div class="vision-page">
+            <small>03 / OUR PROMISE</small>
+            <h2>Big ideas.<br />Within reach.</h2>
+            <p>
+              We keep our process lean, work closely with you and focus on the
+              details that make a difference. That leaves more room for
+              creativity and puts exceptional websites within reach of growing
+              businesses.
+            </p>
+            <p class="closing">
+              Mega Infocom.<br />Making the web worth exploring.
+            </p>
+            <button class="meet">Meet the designer ↘</button>
+            <button class="return">Return to the M</button>
+          </div>
+          <div class="vision-controls">
+            <button class="close" aria-label="Close vision">×</button>
+            <span aria-live="polite">01 / 03</span>
+            <button class="prev" aria-label="Previous scene">←</button>
+            <button class="next" aria-label="Next scene">→</button>
+          </div>
+        </div>
+        <div class="hold-ring" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="38" pathLength="1" />
+          </svg>
+          <span>HOLD</span>
+        </div>
+      </div>
+    </div>
+    <main>
+      <header id="home">
+        <nav>
+          <a href="#work">Work</a><a href="#about">About</a>
+          <a class="logo" href="#home" aria-label="Home"
+            ><svg viewBox="0 0 230 116"><use href="#monogram" /></svg
+          ></a>
+          <a href="#services">Services</a><a href="#contact">Contact ↗</a>
+        </nav>
+        <h1 aria-label="I’m Dhrumil Kothari and I make ideas work">
+          <span>i’m</span> <span>Dhrumil Kothari</span> <span>and</span>
+          <span>i</span> <span>make</span> <span>ideas</span> <span>work</span>
+        </h1>
+        <div id="face"><img src="shirt-hd.png" alt="Dhrumil Kothari" /></div>
+        <p class="role">Designer<br />& Developer</p>
+        <p class="edition">Portfolio<br />© <time></time></p>
+        <p class="disciplines">Digital experiences<br />& print design</p>
+        <a class="explore" href="#about">Scroll to explore ↓</a>
+      </header>
+      <section id="about">
+        <div class="profile">
+          <small
+            >Dhrumil Kothari &nbsp; / &nbsp; Designer &amp; Developer</small
+          >
+          <h2>About me.</h2>
+          <div class="statement">
+            <p>
+              I use code to design interactions, from the first line to the way
+              a page moves.
+            </p>
+            <p>
+              In 3D, I explore how a simple shape changes with light and
+              perspective.
+            </p>
+            <p>
+              I bring type, imagery and texture together for the screen and the
+              printed page.
+            </p>
+          </div>
+          <a href="#work">Selected work ↘</a>
+        </div>
+        <div class="desk">
+          <div class="tools" aria-label="Creative tools">
+            <button>VS Code</button><button>Blender</button
+            ><button>Photoshop</button>
+          </div>
+          <div class="viewport">
+            <div class="poster">
+              <img
+                src="studio.webp"
+                alt="Seated figure in a diagonal beam of studio light"
+              />
+              <div class="grade"><img src="studio.webp" alt="" /></div>
+              <div class="divider"></div>
+              <div class="cover-type">
+                <strong>Stillness</strong>
+                <span>ART DIRECTION &nbsp; / &nbsp; DHRUMIL KOTHARI</span>
+              </div>
+            </div>
+            <canvas id="model" aria-label="A trefoil knot being built"></canvas>
+            <div class="model-ui">
+              <span>Perspective</span><span>Mesh / Knot</span>
+            </div>
+            <div class="layers">
+              LAYERS
+              <button aria-pressed="true" data-layer="cover-type">
+                Typography
+              </button>
+              <button aria-pressed="true" data-layer="grade">
+                Gradient map
+              </button>
+            </div>
+            <div class="editor">
+              <div class="filename"><b>JS</b>　scene.js</div>
+              <pre></pre>
+              <div class="terminal">
+                <div>TERMINAL</div>
+                <span>~/portfolio ❯ </span><samp></samp>
+                <p>✓ Scene compiled</p>
+              </div>
+            </div>
+          </div>
+          <div class="status"><span></span><span></span></div>
+        </div>
+      </section>
+      <section id="story">
+        <div class="ghost">
+          Digital experiences<br />Visual communication<br />Design &
+          development
+        </div>
+        <article>
+          <small>01 / Who I am</small>
+          <h2>Dhrumil<br />Kothari.</h2>
+          <p>
+            I’m a designer and developer working across digital experiences and
+            print.
+          </p>
+        </article>
+        <article>
+          <small>02 / What I do</small>
+          <h2>Screen<br />& paper.</h2>
+          <p>
+            I design and develop websites, then carry the visual identity into
+            brochures and product catalogues.
+          </p>
+        </article>
+        <article>
+          <small>03 / My approach</small>
+          <h2>Clarity in<br />motion.</h2>
+          <p>
+            I use typography to guide the eye and motion to show how things
+            connect.
+          </p>
+        </article>
+        <article>
+          <small>04 / Selected work</small>
+          <h2>Designer &<br />developer</h2>
+          <a href="#work">Websites ↓</a>　<a href="#print">Print ↓</a>
+        </article>
+      </section>
+      <section id="work">
+        <h2>Selected<br />websites</h2>
+        <div id="strip"><canvas></canvas></div>
+        <div class="legend">
+          <button aria-label="Previous website">←</button
+          ><button id="project"></button
+          ><button aria-label="Next website">→</button>
+        </div>
+        <small>Design & development</small><a href="#print">Print design ↓</a>
+      </section>
+      <section id="print">
+        <h2>Print<br />design</h2>
+        <div class="wheel"></div>
+        <div id="label"></div>
+        <div id="number"></div>
+        <button id="browse">Browse pages ↓</button>
+      </section>
+      <section id="services">
+        <h2>The services<br />I provide</h2>
+        <div id="rows"></div>
+      </section>
+      <footer id="contact">
+        <svg viewBox="0 0 230 116"><use href="#monogram" /></svg>
+        <h2>Let’s talk</h2>
+        <a href="https://www.instagram.com/ienjoymychudlife/"
+          >Instagram　@ienjoymychudlife ↗</a
+        >
+        <div>
+          <span>© <time></time> Dhrumil Kothari</span
+          ><a href="#work">Selected work</a><a href="#home">Back to top ↑</a>
+        </div>
+      </footer>
+    </main>
+    <dialog aria-label="Enlarged preview" data-lenis-prevent>
+      <img alt="" /><button aria-label="Close preview">×</button>
+    </dialog>
+    <dialog id="website" aria-labelledby="site-name" data-lenis-prevent>
+      <div class="site-bar">
+        <span id="site-name"></span>
+        <button aria-label="Close website preview" autofocus>×</button>
+      </div>
+      <iframe title="Website preview"></iframe>
+    </dialog>
+    <div id="cursor"></div>
+  </body>
+</html>

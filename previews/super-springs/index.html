@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Super Springs</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Edu+TAS+Beginner:wght@400..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link rel="stylesheet" href="lib/animate/animate.min.css"/>
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <style id="super-spring-live-reveal-css">
+
+/* =========================================================
+   SUPER SPRING — LIVE SCROLL REVEALS
+   Independent of Locomotive's data-scroll/inview system.
+========================================================= */
+.ss-live-reveal,
+.ss-live-left,
+.ss-live-right,
+.ss-live-scale {
+    opacity: 0;
+    will-change: transform, opacity;
+    transition:
+        opacity .8s cubic-bezier(.22,1,.36,1),
+        transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.ss-live-reveal { transform: translate3d(0, 55px, 0); }
+.ss-live-left   { transform: translate3d(-65px, 0, 0); }
+.ss-live-right  { transform: translate3d(65px, 0, 0); }
+.ss-live-scale  { transform: translate3d(0, 25px, 0) scale(.92); }
+
+.ss-live-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ss-live-delay-1 { transition-delay: .08s; }
+.ss-live-delay-2 { transition-delay: .16s; }
+.ss-live-delay-3 { transition-delay: .24s; }
+.ss-live-delay-4 { transition-delay: .32s; }
+.ss-live-delay-5 { transition-delay: .40s; }
+.ss-live-delay-6 { transition-delay: .48s; }
+
+@media (max-width: 767px) {
+    .ss-live-left,
+    .ss-live-right {
+        transform: translate3d(0, 35px, 0);
+    }
+}
+
+</style>
+<script defer src="../preview.js"></script></head>
+
+    <body>
+        <div data-scroll-container>
+
+
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        
+
+<!-- ================= NAVBAR START ================= -->
+<div class="container-fluid navbar-wrapper">
+
+    <div class="container">
+
+        <nav class="navbar navbar-expand-lg navbar-light custom-navbar">
+
+            <!-- Logo -->
+            <a href="#home" class="navbar-brand">
+                <img src="./img/logo.jpg.jpg" alt="Super Springs">
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <!-- Menu -->
+
+            <div class="collapse navbar-collapse justify-content-center"
+                id="navbarCollapse">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about">ABOUT US</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="products">PRODUCTS</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.springmanufacture.in/assets/Super%20Springs%20Company%20Profile.pdf" target="_blank">
+                            E-CATALOGUE
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact">CONTACT US</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+</div>
+<!-- ================= NAVBAR END ================= -->
+
+
+        <!-- Modal Search Start -->
+        <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content rounded-0">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Search by keyword</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body d-flex align-items-center bg-primary">
+                        <div class="input-group w-75 mx-auto d-flex">
+                            <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
+                            <span id="search-icon-1" class="btn bg-light border nput-group-text p-3"><i class="fa fa-search"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Search End -->
+
+        <!----trial hero banner start-->
+        <!-- =========================================================
+     SUPER SPRING — MINIMAL HERO
+========================================================= -->
+
+<section class="ss-hero" id="home">
+
+    <div class="container-fluid ss-hero-container">
+
+        <div class="row align-items-center ss-hero-row">
+
+
+            <!-- =================================================
+                 LEFT — CONTENT
+            ================================================== -->
+
+            <div class="col-lg-6 ss-hero-left">
+
+                <div
+                    class="ss-hero-content"
+                    data-scroll
+                    data-scroll-speed="0.3"
+                >
+
+                    <!-- SMALL LABEL -->
+
+                    <div class="ss-hero-label">
+
+                        <span class="ss-label-line"></span>
+
+                        <span>
+                            PRECISION SPRING MANUFACTURER
+                        </span>
+
+                    </div>
+
+
+                    <!-- MAIN HEADING -->
+
+                    <h1 class="ss-hero-title">
+
+                        ENGINEERED<br>
+
+                        <span>
+                            TO PERFORM<span class="ss-red-dot">.</span>
+                        </span>
+
+                    </h1>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <p class="ss-hero-description">
+
+                        Precision springs and wire forms
+                        manufactured for demanding industries
+                        with uncompromising quality and performance.
+
+                    </p>
+
+
+                    <!-- CTA -->
+
+                    <a
+                        href="#products"
+                        class="ss-hero-btn"
+                        data-scroll-to
+                    >
+
+                        <span>
+                            EXPLORE PRODUCTS
+                        </span>
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT — SPRING IMAGE
+            ================================================== -->
+
+            <div class="col-lg-6 ss-hero-right">
+
+                <div
+                    class="ss-spring-wrapper"
+                    data-scroll
+                    data-scroll-speed="-0.4"
+                >
+
+                    <img
+                        src="img/hero-spring.png"
+                        alt="Precision industrial compression spring"
+                        class="ss-spring-image"
+                    >
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================================
+             BOTTOM LEFT — DESIGN DETAIL
+        ====================================================== -->
+
+        <div class="ss-hero-index">
+
+            <span class="ss-index-current">
+                01
+            </span>
+
+            <span class="ss-index-line active"></span>
+
+            <span class="ss-index-line"></span>
+
+            <span class="ss-index-line"></span>
+
+            <span class="ss-index-total">
+                03
+            </span>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             SCROLL TO EXPLORE
+        ====================================================== -->
+
+        <a
+            href="#about"
+            class="ss-scroll-explore"
+            data-scroll-to
+            aria-label="Scroll to explore"
+        >
+
+            <!-- MOUSE -->
+
+            <span class="ss-scroll-mouse">
+
+                <span class="ss-scroll-wheel"></span>
+
+            </span>
+
+
+            <!-- TEXT -->
+
+            <span class="ss-scroll-text">
+
+                SCROLL TO EXPLORE
+
+            </span>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     HERO END
+========================================================= -->
+        <!----trial hero banner end-->
+
+
+
+
+
+
+<!-- About Start -->
+<div
+    id="about"
+    class="container-fluid py-5 about-apple"
+>
+    <div class="container py-5">
+
+        <div class="row align-items-center g-5">
+
+            <!-- LEFT -->
+            <div class="col-lg-5">
+
+                <span class="about-label">ABOUT SUPER SPRING</span>
+
+                <h1 class="display-2 fw-bold mt-3 mb-4">
+                    Engineered<br>
+                    for Precision<span class="text-danger">.</span>
+                </h1>
+
+                <p class="about-text mb-4">
+                    Every spring we manufacture is engineered with uncompromising precision,
+                    advanced machinery and premium-grade materials. Trusted by industries
+                    worldwide for over 25 years.
+                </p>
+
+                <div class="experience mb-5">
+                    <div class="line"></div>
+                    <span>For over <strong>25 years.</strong></span>
+                </div>
+
+                <a href="products" class="apple-btn">
+                    Explore Products
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="col-lg-7">
+
+                <img src="img/about.png"
+                     class="img-fluid about-image"
+                     alt="">
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="row text-center stats-row mt-5 pt-5">
+
+            <div class="col-md-4">
+
+                <h2>25+</h2>
+
+                <h5>Years of Experience</h5>
+
+                <p>Decades of engineering excellence.</p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h2>18+</h2>
+
+                <h5>Premium Materials</h5>
+
+                <p>Wide range of specialty alloys.</p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h2>500+</h2>
+
+                <h5>Trusted Clients</h5>
+
+                <p>Serving industries worldwide.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- About End -->
+
+
+
+
+
+
+
+
+<!-- ================= PRODUCT GALLERY START ================= -->
+<div
+    id="products"
+    class="container-fluid projects bg-light py-5"
+>
+
+    <div class="container py-5">
+
+        <!-- HEADING -->
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8">
+
+                <h5 class="text-danger fw-bold text-uppercase mb-3">
+                    Our Products
+                </h5>
+
+                <h1 class="display-4 fw-bold mb-4">
+                    Precision Springs Gallery
+                </h1>
+
+                <p class="lead text-muted">
+                    Explore our complete range of precision engineered
+                    spring and wire form products manufactured for
+                    automotive, engineering and industrial applications.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="row g-4 align-items-start">
+
+            <!-- LEFT -->
+            <div class="col-lg-4">
+
+                <ul class="nav flex-column product-nav">
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link active product-link" data-bs-toggle="pill" href="#product1">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Compression Springs
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product2">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Torsion Springs
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product3">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Tension Springs
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product4">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Wire Form Springs
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product5">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Sheet Metal Components
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product6">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Automotive Springs
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product7">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Disc Springs
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product8">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Circlips
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product9">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Wave Washers
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product10">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Metal Clips
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product11">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Spiral Springs
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a class="nav-link product-link" data-bs-toggle="pill" href="#product12">
+                            <i class="fas fa-circle-notch me-2"></i>
+                            Retaining Rings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-lg-8">
+
+                <div class="tab-content">
+
+                    <!-- PRODUCT 1 -->
+                    <div id="product1" class="tab-pane fade show active">
+                        <div class="product-card">
+                            <img src="img/compression-spring-2.png" class="img-fluid w-100 mb-4" alt="Compression Springs">
+                            <h4>Compression Springs</h4>
+                            <p>
+                                High performance compression springs manufactured for automotive,
+                                industrial and engineering applications, offering excellent strength
+                                and durability.
+                            </p><a class="fw-bold text-danger" href="compression-springs">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 2 -->
+                    <div id="product2" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/torsion-spring.png" class="img-fluid w-100 mb-4" alt="Torsion Springs">
+                            <h4>Torsion Springs</h4>
+                            <p>
+                                Precision engineered torsion springs designed for rotational force
+                                applications with consistent performance and long service life.
+                            </p><a class="fw-bold text-danger" href="torsion-springs">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 3 -->
+                    <div id="product3" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/tension-spring.png" class="img-fluid w-100 mb-4" alt="Tension Springs">
+                            <h4>Tension Springs</h4>
+                            <p>
+                                Manufactured for controlled extension force in industrial machinery,
+                                automotive assemblies and precision mechanical systems.
+                            </p><a class="fw-bold text-danger" href="tension-springs">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 4 -->
+                    <div id="product4" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/wire-form.png" class="img-fluid w-100 mb-4" alt="Wire Form Springs">
+                            <h4>Wire Form Springs</h4>
+                            <p>
+                                Custom wire form solutions manufactured to exact customer
+                                specifications for diverse engineering and industrial applications.
+                            </p><a class="fw-bold text-danger" href="wire-form-springs">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 5 -->
+                    <div id="product5" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/sheet-metal-components.png" class="img-fluid w-100 mb-4" alt="Sheet Metal Components">
+                            <h4>Sheet Metal Components</h4>
+                            <p>
+                                High precision sheet metal components manufactured using modern
+                                production technology for reliable industrial performance.
+                            </p><a class="fw-bold text-danger" href="sheet-metal-components">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 6 -->
+                    <div id="product6" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/automotive-spring.png" class="img-fluid w-100 mb-4" alt="Automotive Springs">
+                            <h4>Automotive Springs</h4>
+                            <p>
+                                Premium automotive springs manufactured for suspension systems and
+                                demanding vehicle applications requiring maximum reliability.
+                            </p><a class="fw-bold text-danger" href="automotive-springs">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 7 -->
+                    <div id="product7" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/disc-spring.png" class="img-fluid w-100 mb-4" alt="Disc Springs">
+                            <h4>Disc Springs</h4>
+                            <p>
+                                Heavy-duty disc springs designed for applications requiring high force
+                                within limited installation space.
+                            </p><a class="fw-bold text-danger" href="disc-springs">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 8 -->
+                    <div id="product8" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/circlips-spring.png" class="img-fluid w-100 mb-4" alt="Circlips">
+                            <h4>Circlips</h4>
+                            <p>
+                                Precision circlips manufactured for secure shaft and bore retention in
+                                automotive and industrial assemblies.
+                            </p><a class="fw-bold text-danger" href="circlips">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 9 -->
+                    <div id="product9" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/wave-washer.png" class="img-fluid w-100 mb-4" alt="Wave Washers">
+                            <h4>Wave Washers</h4>
+                            <p>
+                                Engineered to provide uniform spring force and vibration resistance
+                                across precision mechanical applications.
+                            </p><a class="fw-bold text-danger" href="wave-washers">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 10 -->
+                    <div id="product10" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/metal-clips.png" class="img-fluid w-100 mb-4" alt="Metal Clips">
+                            <h4>Metal Clips</h4>
+                            <p>
+                                Manufactured with superior accuracy for secure fastening and reliable
+                                industrial component retention.
+                            </p><a class="fw-bold text-danger" href="metal-clips">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 11 -->
+                    <div id="product11" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/spiral-spring.png" class="img-fluid w-100 mb-4" alt="Spiral Springs">
+                            <h4>Spiral Springs</h4>
+                            <p>
+                                Compact spiral spring solutions providing smooth torque delivery for
+                                precision engineering applications.
+                            </p><a class="fw-bold text-danger" href="spiral-springs">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 12 -->
+                    <div id="product12" class="tab-pane fade">
+                        <div class="product-card">
+                            <img src="img/retaining-rings.png" class="img-fluid w-100 mb-4" alt="Retaining Rings">
+                            <h4>Retaining Rings</h4>
+                            <p>
+                                High quality retaining rings manufactured for dependable positioning
+                                and secure assembly across numerous industrial applications.
+                            </p><a class="fw-bold text-danger" href="retaining-rings">View specifications &rarr;</a>
+                        </div>
+                    </div>
+
+                </div><!-- tab-content -->
+
+            </div><!-- col-lg-8 -->
+
+        </div><!-- row -->
+
+    </div><!-- container -->
+
+</div><!-- container-fluid -->
+
+<!-- ================= product end ================= -->
+
+
+
+<!-- ================= QUALITY ASSURANCE START ================= -->
+<div id="quality" class="container-fluid py-5 quality-section">
+    <div class="container py-5">
+
+        <!-- SECTION HEADER -->
+        <div class="row align-items-center g-5 mb-5">
+
+            <div class="col-lg-5">
+
+                <h5 class="text-uppercase quality-tag">
+                    Quality Assurance
+                </h5>
+
+                <h1 class="display-4 fw-bold mb-4">
+                    Quality Is Not An Act,<br>
+                    It's Our <span class="text-danger">Commitment.</span>
+                </h1>
+
+                <p class="text-muted mb-4">
+                    At Super Spring, quality is integrated into every stage of
+                    manufacturing. From raw material selection to final inspection,
+                    every spring undergoes strict quality checks to ensure exceptional
+                    performance, reliability and dimensional accuracy.
+                </p>
+
+                <div class="row g-3">
+
+
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="quality-image">
+
+                    <img src="img/qualityass.png"
+                         class="img-fluid rounded-4"
+                         alt="Quality Inspection">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- QUALITY POLICY -->
+
+<div class="quality-policy dark-quality">
+
+            <div class="text-center mb-5">
+
+                <h5 class="quality-title">
+                    OUR QUALITY CONTROL POLICY
+                </h5>
+
+                <div class="quality-line"></div>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- CARD 1 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="quality-card">
+
+                        <div class="quality-icon">
+                            <i class="fa fa-shield-alt"></i>
+                        </div>
+
+                        <h4>Quality First</h4>
+
+                        <p>
+                            Every product is manufactured with complete focus on
+                            precision, durability and customer satisfaction.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="quality-card">
+
+                        <div class="quality-icon">
+                            <i class="fa fa-search"></i>
+                        </div>
+
+                        <h4>Strict Inspection</h4>
+
+                        <p>
+                            Raw materials and finished products undergo multiple
+                            inspection stages before dispatch.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="quality-card">
+
+                        <div class="quality-icon">
+                            <i class="fa fa-cogs"></i>
+                        </div>
+
+                        <h4>Standardized Process</h4>
+
+                        <p>
+                            Modern machinery and standardized manufacturing
+                            practices ensure consistent product quality.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 4 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="quality-card">
+
+                        <div class="quality-icon">
+                            <i class="fa fa-user-check"></i>
+                        </div>
+
+                        <h4>Experienced Team</h4>
+
+                        <p>
+                            Every order is supervised by skilled professionals
+                            with years of manufacturing experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 5 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="quality-card">
+
+                        <div class="quality-icon">
+                            <i class="fa fa-chart-line"></i>
+                        </div>
+
+                        <h4>Continuous Improvement</h4>
+
+                        <p>
+                            We constantly improve our manufacturing process
+                            through regular monitoring and quality reviews.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 6 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="quality-card">
+
+                        <div class="quality-icon">
+                            <i class="fa fa-award"></i>
+                        </div>
+
+                        <h4>Customer Satisfaction</h4>
+
+                        <p>
+                            Our objective is to consistently deliver products
+                            that exceed customer expectations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TRUST BAR -->
+
+        <div class="quality-footer mt-5">
+
+            <div class="row text-center align-items-center">
+
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+
+                    <div class="trust-item">
+
+                        <i class="fa fa-certificate"></i>
+
+                        <div>
+
+                            <h5>ISO 9001:2015</h5>
+
+                            <small>Certified Manufacturing</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+
+                    <div class="trust-item">
+
+                        <i class="fa fa-bullseye"></i>
+
+                        <div>
+
+                            <h5>100% Inspection</h5>
+
+                            <small>Every Batch Tested</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+
+                    <div class="trust-item">
+
+                        <i class="fa fa-check-double"></i>
+
+                        <div>
+
+                            <h5>Zero Defect</h5>
+
+                            <small>Quality Commitment</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="trust-item">
+
+                        <i class="fa fa-handshake"></i>
+
+                        <div>
+
+                            <h5>Trusted Partner</h5>
+
+                            <small>Reliable Deliveries</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- ================= QUALITY ASSURANCE END ================= -->
+
+
+
+<!-- ================= TESTIMONIAL START ================= -->
+<div id="testimonial-section" class="container-fluid testimonial py-5">
+
+    <div class="container py-5">
+
+        <div class="row align-items-center g-5">
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-4">
+
+                <h5 class="testimonial-tag">
+                    Testimonials
+                </h5>
+
+                <h1 class="display-4 mb-4">
+                    Trusted by Industry Leaders
+                </h1>
+
+                <p class="testimonial-desc">
+                    Our commitment to precision engineering and product
+                    reliability has helped businesses improve performance
+                    and build long-term partnerships across multiple industries.
+                </p>
+
+                <div class="testimonial-line"></div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-8">
+
+                <div class="owl-carousel testimonial-carousel">
+
+                    <!-- REVIEW 1 -->
+
+                    <div class="testimonial-item">
+
+                        <div class="quote-box">
+
+                            <i class="fas fa-quote-right"></i>
+
+                        </div>
+
+                        <div class="testimonial-card">
+
+                            <div class="testimonial-top">
+
+                                <h4>
+                                    Rahul Kumar
+                                </h4>
+
+                                <span>
+                                    Operations Manager
+                                </span>
+
+                                <div class="stars">
+
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <p>
+
+                                Super Spring consistently delivers
+                                precision engineered springs with
+                                outstanding quality and reliable
+                                delivery schedules. Their products
+                                have exceeded our expectations.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- REVIEW 2 -->
+
+                    <div class="testimonial-item">
+
+                        <div class="quote-box">
+
+                            <i class="fas fa-quote-right"></i>
+
+                        </div>
+
+                        <div class="testimonial-card">
+
+                            <div class="testimonial-top">
+
+                                <h4>
+                                    Mohsin Abbas
+                                </h4>
+
+                                <span>
+                                    Production Head
+                                </span>
+
+                                <div class="stars">
+
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <p>
+
+                                We have been working with Super Spring
+                                for several years. Their quality,
+                                consistency and technical support
+                                make them our preferred spring
+                                manufacturing partner.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- REVIEW 3 -->
+
+                    <div class="testimonial-item">
+
+                        <div class="quote-box">
+
+                            <i class="fas fa-quote-right"></i>
+
+                        </div>
+
+                        <div class="testimonial-card">
+
+                            <div class="testimonial-top">
+
+                                <h4>
+                                    Amit Sharma
+                                </h4>
+
+                                <span>
+                                    Plant Head
+                                </span>
+
+                                <div class="stars">
+
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <p>
+
+                                Their engineering team understands
+                                customer requirements extremely well.
+                                Product quality has remained
+                                consistently excellent across
+                                every order.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- REVIEW 4 -->
+
+                    <div class="testimonial-item">
+
+                        <div class="quote-box">
+
+                            <i class="fas fa-quote-right"></i>
+
+                        </div>
+
+                        <div class="testimonial-card">
+
+                            <div class="testimonial-top">
+
+                                <h4>
+                                    Sandeep Nair
+                                </h4>
+
+                                <span>
+                                    Purchase Manager
+                                </span>
+
+                                <div class="stars">
+
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+
+                                </div>
+
+                            </div>
+
+                            <hr>
+
+                            <p>
+
+                                Excellent workmanship,
+                                accurate dimensions and
+                                timely deliveries have made
+                                Super Spring one of our most
+                                trusted suppliers.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= TESTIMONIAL END ================= -->
+
+
+<!-- ================= FAQ START ================= -->
+<div class="container-fluid faq-section bg-light py-5">
+    <div class="container py-5">
+
+        <div class="row g-5 align-items-center">
+
+            <!-- LEFT SIDE -->
+            <div class="col-lg-5">
+
+                <h5 class="text-danger text-uppercase fw-bold mb-3">
+                    Technical Capabilities
+                </h5>
+
+                <h1 class="display-4 mb-4">
+                    Precision <span class="text-danger">Manufacturing</span><br>
+                    Standards
+                </h1>
+
+                <p class="mb-4 text-muted">
+                    Super Spring manufactures premium quality industrial springs,
+                    wire forms and sheet metal components using advanced
+                    manufacturing technology, strict quality control and
+                    precision engineering to meet the highest industry standards.
+                </p>
+
+                <p class="mb-4 text-muted">
+                    From raw material inspection to final dimensional testing,
+                    every product is carefully manufactured to ensure
+                    reliability, durability and consistent performance across
+                    automotive, engineering and industrial applications.
+                </p>
+
+                <a href="contact" class="btn btn-danger rounded-pill px-4 py-3">
+                    Request a Quote
+                </a>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-lg-7">
+
+                <div class="accordion custom-faq" id="accordionExample">
+
+                    <!-- ITEM 1 -->
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne"
+                                aria-expanded="true">
+
+                                What types of springs do you manufacture?
+
+                            </button>
+
+                        </h2>
+
+                        <div id="collapseOne"
+                            class="accordion-collapse collapse show"
+                            data-bs-parent="#accordionExample">
+
+                            <div class="accordion-body">
+
+                                We manufacture Compression Springs,
+                                Torsion Springs, Tension Springs,
+                                Wire Form Springs, Disc Springs,
+                                Circlips, Retaining Rings, Metal Clips,
+                                Automotive Springs and various custom
+                                engineered spring solutions.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ITEM 2 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapseTwo">
+
+                                Which materials are used in manufacturing?
+
+                            </button>
+
+                        </h2>
+
+                        <div id="collapseTwo"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#accordionExample">
+
+                            <div class="accordion-body">
+
+                                We manufacture products using premium
+                                quality Spring Steel, Stainless Steel,
+                                Carbon Steel and other specialized
+                                industrial alloys depending upon customer
+                                requirements.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ITEM 3 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapseThree">
+
+                                Can you manufacture custom springs?
+
+                            </button>
+
+                        </h2>
+
+                        <div id="collapseThree"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#accordionExample">
+
+                            <div class="accordion-body">
+
+                                Yes. We specialize in manufacturing
+                                custom springs according to drawings,
+                                samples and customer specifications
+                                with complete dimensional accuracy.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ITEM 4 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapseFour">
+
+                                How do you ensure product quality?
+
+                            </button>
+
+                        </h2>
+
+                        <div id="collapseFour"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#accordionExample">
+
+                            <div class="accordion-body">
+
+                                Every product undergoes strict quality
+                                inspection, dimensional verification,
+                                load testing and final inspection before
+                                dispatch to ensure reliable performance
+                                and long service life.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ITEM 5 -->
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#collapseFive">
+
+                                Which industries do you serve?
+
+                            </button>
+
+                        </h2>
+
+                        <div id="collapseFive"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#accordionExample">
+
+                            <div class="accordion-body">
+
+                                We proudly serve Automotive,
+                                Agriculture, Heavy Engineering,
+                                Electrical Equipment, Industrial
+                                Machinery, Construction and many
+                                other manufacturing industries.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- ================= FAQ END ================= -->
+
+
+<footer class="container-fluid footer bg-dark py-5">
+    <div class="container py-5">
+        <div class="row g-5">
+
+            <!-- COMPANY INFO -->
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-item">
+                    <h3 class="text-white mb-4">Super Spring</h3>
+
+                    <p class="text-light">
+                        Super Spring is a trusted manufacturer of precision
+                        industrial springs, wire forms and sheet metal
+                        components, delivering reliable engineering
+                        solutions for automotive and industrial applications.
+                    </p>
+                </div>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="col-lg-2 col-md-6">
+                <div class="footer-item d-flex flex-column">
+
+                    <h4 class="text-white mb-4">Quick Links</h4>
+
+                    <a href="#home">Home</a>
+                    <a href="about">About Us</a>
+                    <a href="products">Products</a>
+                    <a href="about#industries">Industries We Serve</a>
+                    <a href="#quality">Quality Assurance</a>
+                    <a href="contact">Contact Us</a>
+
+                </div>
+            </div>
+
+            <!-- PRODUCTS -->
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-item d-flex flex-column">
+
+                    <h4 class="text-white mb-4">Our Products</h4>
+
+                    <a href="compression-springs">Compression Springs</a>
+                    <a href="tension-springs">Tension Springs</a>
+                    <a href="torsion-springs">Torsion Springs</a>
+                    <a href="wire-form-springs">Wire Form Springs</a>
+                    <a href="disc-springs">Disc Springs</a>
+                    <a href="retaining-rings">Retaining Rings</a>
+
+                </div>
+            </div>
+
+            <!-- CONTACT INFO -->
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-item d-flex flex-column">
+
+                    <h4 class="text-white mb-4">Contact Info</h4>
+
+                    <a href="contact#locations">
+                        <i class="fa fa-map-marker-alt text-danger me-2"></i>
+                        Mumbai, Maharashtra
+                    </a>
+
+                    <a href="mailto:info@springmanufacture.in">
+                        <i class="fas fa-envelope text-danger me-2"></i>
+                        info@springmanufacture.in
+                    </a>
+
+                    <dl class="phone-directory">
+    <div>
+        <dt>Office</dt>
+            <dd><a href="tel:&#x2B;918356928283">+91 83569 28283</a></dd>
+            <dd><a href="tel:&#x2B;919324429085">+91 93244 29085</a></dd>
+    </div>
+    <div>
+        <dt>Mobile</dt>
+            <dd><a href="tel:&#x2B;919773377552">+91 97733 77552</a></dd>
+            <dd><a href="tel:&#x2B;919892063828">+91 98920 63828</a></dd>
+    </div>
+    <div>
+        <dt>Factory</dt>
+            <dd><a href="tel:&#x2B;918169223030">+91 81692 23030</a></dd>
+            <dd><a href="tel:&#x2B;918080999803">+91 80809 99803</a></dd>
+    </div>
+</dl>
+
+
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="row pt-4 mt-4 border-top border-secondary">
+
+            <div class="col-md-6 text-center text-md-start">
+
+                <p class="text-light mb-0">
+                    © 2025 Super Spring. All Rights Reserved.
+                </p>
+
+            </div>
+
+            <div class="col-md-6 text-center text-md-end">
+
+                <p class="text-light mb-0">
+
+                    <a href="privacy-policy" class="text-light me-3">Privacy Policy</a>
+
+                    <a href="terms-and-conditions" class="text-light me-3">Terms &amp; Conditions</a>
+
+                    <a href="sitemap" class="text-light">Sitemap</a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</footer>
+<script defer src="js/middle-scroll.js"></script>
+
+
+
+
+
+
+   
+
+        
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/wow/wow.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+        <script>
+$('.navbar-nav a[href^="#"]').on('click', function (e) {
+
+    var target = $(this.hash);
+
+    if (target.length) {
+        e.preventDefault();
+
+        // Close mobile menu if open
+        $('.navbar-collapse').collapse('hide');
+
+        $('html, body').animate({
+            scrollTop: target.offset().top - 100
+        }, 800);
+    }
+
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+<script>
+
+/* =========================================================
+   SUPER SPRING
+   LOCOMOTIVE + PAGE ANIMATIONS
+========================================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+
+    /* =====================================================
+       HELPER
+    ===================================================== */
+
+    function addAnimation(
+        element,
+        animationClass,
+        delayClass
+    ) {
+
+        if (!element) {
+            return;
+        }
+
+
+        element.classList.add(
+            animationClass
+        );
+
+
+        /*
+           Tell Locomotive to watch this element.
+        */
+
+        element.setAttribute(
+            'data-scroll',
+            ''
+        );
+
+
+        element.setAttribute(
+            'data-scroll-repeat',
+            'false'
+        );
+
+
+        if (delayClass) {
+
+            element.classList.add(
+                delayClass
+            );
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       ABOUT SECTION
+    ===================================================== */
+
+    const about =
+        document.querySelector(
+            '.about-apple'
+        );
+
+
+    if (about) {
+
+        const aboutLeft =
+            about.querySelector(
+                '.row.align-items-center > .col-lg-5'
+            );
+
+
+        const aboutRight =
+            about.querySelector(
+                '.row.align-items-center > .col-lg-7'
+            );
+
+
+        addAnimation(
+            aboutLeft,
+            'ss-anim-left'
+        );
+
+
+        addAnimation(
+            aboutRight,
+            'ss-anim-right'
+        );
+
+
+        /*
+           Stats
+        */
+
+        const stats =
+            about.querySelectorAll(
+                '.stats-row > div'
+            );
+
+
+        stats.forEach(
+            function (stat, index) {
+
+                addAnimation(
+                    stat,
+                    'ss-anim',
+                    'ss-delay-' +
+                    Math.min(
+                        index + 1,
+                        6
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+
+
+    /* =====================================================
+       PRODUCTS
+    ===================================================== */
+
+    const products =
+        document.querySelector(
+            '.projects'
+        );
+
+
+    if (products) {
+
+        const productHeading =
+            products.querySelector(
+                '.row.justify-content-center'
+            );
+
+
+        const productNav =
+            products.querySelector(
+                '.product-nav'
+            );
+
+
+        const productContent =
+            products.querySelector(
+                '.tab-content'
+            );
+
+
+        addAnimation(
+            productHeading,
+            'ss-anim'
+        );
+
+
+        addAnimation(
+            productNav,
+            'ss-anim-left'
+        );
+
+
+        addAnimation(
+            productContent,
+            'ss-anim-right'
+        );
+
+    }
+
+
+
+    /* =====================================================
+       QUALITY SECTION
+    ===================================================== */
+
+    const quality =
+        document.querySelector(
+            '.quality-section'
+        );
+
+
+    if (quality) {
+
+        const qualityTop =
+            quality.querySelector(
+                '.row.align-items-center'
+            );
+
+
+        if (qualityTop) {
+
+            if (qualityTop.children[0]) {
+
+                addAnimation(
+                    qualityTop.children[0],
+                    'ss-anim-left'
+                );
+
+            }
+
+
+            if (qualityTop.children[1]) {
+
+                addAnimation(
+                    qualityTop.children[1],
+                    'ss-anim-right'
+                );
+
+            }
+
+        }
+
+
+        /*
+           Quality policy heading
+        */
+
+        const policyHeading =
+            quality.querySelector(
+                '.quality-policy > .text-center'
+            );
+
+
+        addAnimation(
+            policyHeading,
+            'ss-anim'
+        );
+
+
+        /*
+           Quality cards
+        */
+
+        const qualityCards =
+            quality.querySelectorAll(
+                '.quality-card'
+            );
+
+
+        qualityCards.forEach(
+            function (card, index) {
+
+                addAnimation(
+                    card,
+                    'ss-anim',
+                    'ss-delay-' +
+                    ((index % 3) + 1)
+                );
+
+            }
+        );
+
+
+        /*
+           Trust items
+        */
+
+        const trustItems =
+            quality.querySelectorAll(
+                '.trust-item'
+            );
+
+
+        trustItems.forEach(
+            function (item, index) {
+
+                addAnimation(
+                    item,
+                    'ss-anim',
+                    'ss-delay-' +
+                    ((index % 4) + 1)
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       TESTIMONIALS
+    ===================================================== */
+
+    const testimonial =
+        document.querySelector(
+            '#testimonial-section'
+        );
+
+
+    if (testimonial) {
+
+        addAnimation(
+            testimonial.querySelector(
+                '.col-lg-4'
+            ),
+            'ss-anim-left'
+        );
+
+
+        addAnimation(
+            testimonial.querySelector(
+                '.col-lg-8'
+            ),
+            'ss-anim-right'
+        );
+
+    }
+
+
+
+    /* =====================================================
+       FAQ
+    ===================================================== */
+
+    const faq =
+        document.querySelector(
+            '.faq-section'
+        );
+
+
+    if (faq) {
+
+        addAnimation(
+            faq.querySelector(
+                '.col-lg-5'
+            ),
+            'ss-anim-left'
+        );
+
+
+        addAnimation(
+            faq.querySelector(
+                '.col-lg-7'
+            ),
+            'ss-anim-right'
+        );
+
+
+        const faqItems =
+            faq.querySelectorAll(
+                '.accordion-item'
+            );
+
+
+        faqItems.forEach(
+            function (item, index) {
+
+                addAnimation(
+                    item,
+                    'ss-anim',
+                    'ss-delay-' +
+                    Math.min(
+                        index + 1,
+                        6
+                    )
+                );
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    const footerItems =
+        document.querySelectorAll(
+            '.footer .footer-item'
+        );
+
+
+    footerItems.forEach(
+        function (item, index) {
+
+            addAnimation(
+                item,
+                'ss-anim',
+                'ss-delay-' +
+                Math.min(
+                    index + 1,
+                    6
+                )
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       LOCOMOTIVE CONTAINER
+    ===================================================== */
+
+    const scrollContainer =
+        document.querySelector(
+            '[data-scroll-container]'
+        );
+
+
+    if (!scrollContainer) {
+
+        console.error(
+            'Locomotive Scroll container not found.'
+        );
+
+        return;
+    }
+
+
+
+    /* =====================================================
+       INITIALIZE LOCOMOTIVE
+    ===================================================== */
+
+    const scroll =
+        new LocomotiveScroll({
+
+            el: scrollContainer,
+
+            smooth: true,
+
+            multiplier: 0.8,
+
+            lerp: 0.08,
+
+            smartphone: {
+                smooth: false
+            },
+
+            tablet: {
+                smooth: false
+            }
+
+        });
+    window.sectionScroll = scroll;
+
+
+
+
+    /* =====================================================
+       HERO ENTRANCE
+    ===================================================== */
+
+    function startHero() {
+
+        document.body.classList.add(
+            'hero-ready'
+        );
+
+
+        scroll.update();
+
+    }
+
+
+    window.addEventListener(
+        'load',
+
+        function () {
+
+            setTimeout(
+                startHero,
+                300
+            );
+
+        }
+    );
+
+
+    /*
+       Fallback if page already loaded.
+    */
+
+    if (
+        document.readyState === 'complete'
+    ) {
+
+        setTimeout(
+            startHero,
+            300
+        );
+
+    }
+
+
+
+    /* =====================================================
+       STAT COUNTERS
+    ===================================================== */
+
+    const counters =
+        document.querySelectorAll(
+            '.stats-row h2'
+        );
+
+
+    counters.forEach(
+        function (counter) {
+
+            const original =
+                counter.textContent.trim();
+
+
+            const target =
+                parseInt(
+                    original.replace(
+                        /\D/g,
+                        ''
+                    )
+                );
+
+
+            if (!target) {
+                return;
+            }
+
+
+            const hasPlus =
+                original.includes('+');
+
+
+            counter.dataset.target =
+                target;
+
+
+            counter.dataset.plus =
+                hasPlus
+                    ? 'true'
+                    : 'false';
+
+
+            counter.dataset.animated =
+                'false';
+
+
+            counter.setAttribute(
+                'data-scroll',
+                ''
+            );
+
+
+            counter.setAttribute(
+                'data-scroll-call',
+                'counter'
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       COUNTER FUNCTION
+    ===================================================== */
+
+    function animateCounter(
+        counter
+    ) {
+
+        if (
+            counter.dataset.animated ===
+            'true'
+        ) {
+
+            return;
+        }
+
+
+        counter.dataset.animated =
+            'true';
+
+
+        const target =
+            parseInt(
+                counter.dataset.target
+            );
+
+
+        const hasPlus =
+            counter.dataset.plus ===
+            'true';
+
+
+        const duration =
+            1400;
+
+
+        const start =
+            performance.now();
+
+
+        function update(
+            currentTime
+        ) {
+
+            const elapsed =
+                currentTime - start;
+
+
+            const progress =
+                Math.min(
+                    elapsed / duration,
+                    1
+                );
+
+
+            /*
+               Ease-out cubic
+            */
+
+            const eased =
+                1 -
+                Math.pow(
+                    1 - progress,
+                    3
+                );
+
+
+            const current =
+                Math.floor(
+                    target * eased
+                );
+
+
+            counter.textContent =
+                current +
+                (hasPlus ? '+' : '');
+
+
+            if (
+                progress < 1
+            ) {
+
+                requestAnimationFrame(
+                    update
+                );
+
+            }
+
+            else {
+
+                counter.textContent =
+                    target +
+                    (hasPlus ? '+' : '');
+
+            }
+
+        }
+
+
+        requestAnimationFrame(
+            update
+        );
+
+    }
+
+
+
+    /* =====================================================
+       LOCOMOTIVE CALL EVENT
+    ===================================================== */
+
+    scroll.on(
+        'call',
+
+        function (
+            value,
+            way,
+            object
+        ) {
+
+            if (
+                value === 'counter' &&
+                way === 'enter'
+            ) {
+
+                animateCounter(
+                    object.el
+                );
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       PRODUCT TAB CHANGE
+    ===================================================== */
+
+    document.querySelectorAll(
+        '[data-bs-toggle="pill"]'
+    ).forEach(
+
+        function (tab) {
+
+            tab.addEventListener(
+                'shown.bs.tab',
+
+                function () {
+
+                    setTimeout(
+                        function () {
+
+                            scroll.update();
+
+                        },
+                        100
+                    );
+
+                }
+            );
+
+        }
+
+    );
+
+
+
+    /* =====================================================
+       FAQ ACCORDION
+    ===================================================== */
+
+    document.querySelectorAll(
+        '.accordion-collapse'
+    ).forEach(
+
+        function (accordion) {
+
+            accordion.addEventListener(
+                'shown.bs.collapse',
+
+                function () {
+
+                    scroll.update();
+
+                }
+            );
+
+
+            accordion.addEventListener(
+                'hidden.bs.collapse',
+
+                function () {
+
+                    scroll.update();
+
+                }
+            );
+
+        }
+
+    );
+
+
+
+    /* =====================================================
+       IMAGE LOAD UPDATE
+    ===================================================== */
+
+    document.querySelectorAll(
+        'img'
+    ).forEach(
+
+        function (image) {
+
+            if (!image.complete) {
+
+                image.addEventListener(
+                    'load',
+
+                    function () {
+
+                        scroll.update();
+
+                    }
+                );
+
+            }
+
+        }
+
+    );
+
+
+
+    /* =====================================================
+       WINDOW RESIZE
+    ===================================================== */
+
+    window.addEventListener(
+        'resize',
+
+        function () {
+
+            scroll.update();
+
+        }
+    );
+
+
+});
+
+</script>
+</div>
+
+<!-- JS files -->
+
+<script>
+/* =========================================================
+   SUPER SPRING — INDEPENDENT BIDIRECTIONAL SCROLL ANIMATIONS
+   Uses getBoundingClientRect(), so it follows Locomotive's
+   transformed smooth-scroll content without touching the
+   existing Locomotive/counter code.
+========================================================= */
+(function () {
+    'use strict';
+
+    function initSuperSpringReveals() {
+        const root = document.querySelector('[data-scroll-container]');
+        if (!root) return;
+
+        const selectors = {
+            up: [
+                '.about-apple .container > .row:first-child',
+                '.about-apple .stats-row .col-md-4',
+                '.projects .container > .row:first-child',
+                '.quality-section .container > .row:first-child',
+                '.quality-section .quality-card',
+                '.testimonial .container > .row:first-child',
+                '.faq-section .container > .row:first-child',
+                '.faq-section .accordion-item',
+                '.footer .container > .row:first-child > div'
+            ],
+            left: [
+                '.about-apple .container > .row:first-child > .col-lg-5',
+                '.quality-section .container > .row:first-child > .col-lg-5',
+                '.testimonial .container > .row:first-child > .col-lg-4',
+                '.faq-section .container > .row:first-child > .col-lg-5'
+            ],
+            right: [
+                '.about-apple .container > .row:first-child > .col-lg-7',
+                '.quality-section .container > .row:first-child > .col-lg-7',
+                '.testimonial .container > .row:first-child > .col-lg-8',
+                '.faq-section .container > .row:first-child > .col-lg-7'
+            ],
+            scale: [
+                '.projects .product-nav .nav-item',
+                '.projects .product-card',
+                '.quality-section .quality-card'
+            ]
+        };
+
+        const elements = new Set();
+
+        function add(selector, type) {
+            document.querySelectorAll(selector).forEach(function (el) {
+                if (el.closest('.ss-hero')) return;
+
+                /* Don't animate hidden Bootstrap tab panes. */
+                if (el.classList.contains('tab-pane') && !el.classList.contains('show')) return;
+
+                el.classList.add(
+                    type === 'left' ? 'ss-live-left' :
+                    type === 'right' ? 'ss-live-right' :
+                    type === 'scale' ? 'ss-live-scale' :
+                    'ss-live-reveal'
+                );
+
+                elements.add(el);
+            });
+        }
+
+        selectors.up.forEach(s => add(s, 'up'));
+        selectors.left.forEach(s => add(s, 'left'));
+        selectors.right.forEach(s => add(s, 'right'));
+        selectors.scale.forEach(s => add(s, 'scale'));
+
+        /* Add small stagger to repeated items. */
+        document.querySelectorAll(
+            '.about-apple .stats-row .col-md-4,' +
+            '.projects .product-nav .nav-item,' +
+            '.faq-section .accordion-item,' +
+            '.footer .container > .row:first-child > div'
+        ).forEach(function (el, i) {
+            el.classList.add(
+                'ss-live-delay-' + Math.min((i % 6) + 1, 6)
+            );
+        });
+
+        if (!elements.size) {
+            console.warn('Super Spring: no live reveal targets found.');
+            return;
+        }
+
+        document.body.classList.add('ss-live-ready');
+
+        let raf = 0;
+
+        function update() {
+            raf = 0;
+
+            const vh = window.innerHeight;
+            const enterLine = vh * 0.86;
+            const leaveLine = vh * 0.08;
+
+            elements.forEach(function (el) {
+                const rect = el.getBoundingClientRect();
+
+                /*
+                 * Enter when the element reaches the lower 86% of
+                 * the viewport. Remove when it is clearly above the
+                 * viewport or below it again. This makes the same
+                 * CSS transition run in reverse on the way back.
+                 */
+                const visible =
+                    rect.top < enterLine &&
+                    rect.bottom > leaveLine;
+
+                el.classList.toggle('ss-live-visible', visible);
+            });
+        }
+
+        function requestUpdate() {
+            if (!raf) raf = requestAnimationFrame(update);
+        }
+
+        /* Locomotive moves the container with transforms, so use
+           a continuous frame check rather than window.scrollY. */
+        function loop() {
+            update();
+            requestAnimationFrame(loop);
+        }
+
+        /* Keep the first frame hidden, then reveal anything already
+           in view. */
+        requestAnimationFrame(update);
+        requestAnimationFrame(loop);
+
+        window.addEventListener('resize', requestUpdate, { passive: true });
+        window.addEventListener('load', requestUpdate, { passive: true });
+
+        /* Bootstrap tabs can change which product is visible. */
+        document.querySelectorAll('[data-bs-toggle="pill"]').forEach(function (tab) {
+            tab.addEventListener('shown.bs.tab', function () {
+                document.querySelectorAll('.projects .product-nav .nav-item').forEach(function (el) {
+                    elements.add(el);
+                });
+                requestUpdate();
+            });
+        });
+
+        console.log(
+            'Super Spring: live bidirectional reveals active — ' +
+            elements.size + ' elements'
+        );
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSuperSpringReveals);
+    } else {
+        initSuperSpringReveals();
+    }
+})();
+</script>
+
+<script src="js/footer-links.js"></script>
+</body>
+
+</html>

@@ -269,11 +269,11 @@ function createMega({ reduced, resizePage, scrollToUnit, unitHeight }) {
       '--focus',
       100 * ease(at, 0, 1) * (1 - ease(at, 1, 2)) + '%',
     )
-    vision.style.opacity = ease(inside, .48, .9) * (1 - ease(exit, 0, 0.22))
+    vision.style.opacity = ease(inside, 0.48, 0.9) * (1 - ease(exit, 0, 0.22))
     pages.forEach((page, i) => {
       const delta = i - at
       const show =
-        ease(inside, .48, .94) * (1 - ease(Math.abs(delta), 0.13, 0.58))
+        ease(inside, 0.48, 0.94) * (1 - ease(Math.abs(delta), 0.13, 0.58))
       page.inert = index !== i
       page.style.opacity = show
       page.style.transform = reduced ? '' : 'translateY(' + delta * 16 + 'vh)'
@@ -317,7 +317,7 @@ function createMega({ reduced, resizePage, scrollToUnit, unitHeight }) {
       if (pressure === 1) setStory(true)
     }
     if (story) {
-      inside = reduced ? 1 : clamp(inside + dt * .95)
+      inside = reduced ? 1 : clamp(inside + dt * 0.95)
       if (inside === 1 && exit === 0) setState('VISION')
     } else if (inside > 0) {
       inside = reduced ? 0 : clamp(inside - dt * 1.65)
@@ -359,7 +359,7 @@ function createMega({ reduced, resizePage, scrollToUnit, unitHeight }) {
     )
     const t = frame.time
     const sensitivity = 0.085 + 0.075 * frame.near
-    const zoom = reduced ? 0 : ease(h, .53, 1)
+    const zoom = reduced ? 0 : ease(h, 0.53, 1)
     const passage = zoom * (1 - world)
     const wide = frame.w > frame.h
     const worldScale = mix(
@@ -370,9 +370,10 @@ function createMega({ reduced, resizePage, scrollToUnit, unitHeight }) {
     const scale = reduced
       ? 1
       : 1 +
-        pressure * .36 +
+        pressure * 0.36 +
         1.1 * h ** 4 +
-        passage ** 3 * Math.max(9, (3.8 * frame.w) / base, (3.2 * frame.h) / base)
+        passage ** 3 *
+          Math.max(9, (3.8 * frame.w) / base, (3.2 * frame.h) / base)
     const size = mix(Math.min(frame.w * 0.32, 180), base, opening)
     frame.size = mix(
       size *
@@ -419,7 +420,7 @@ function createMega({ reduced, resizePage, scrollToUnit, unitHeight }) {
     frame.hold = reduced ? 0 : h * (1 - world)
     frame.inside = world * (1 - finish)
     // The second leg of the dive continues through the metal after commitment.
-    frame.dive = reduced ? 0 : (h + inside * .62) * (1 - settle)
+    frame.dive = reduced ? 0 : h + inside * 0.62
     frame.chrome = ease(reveal, 0.6, 1.56) * (1 - ease(exit, 0.19, 0.49))
     frame.flat = ease(exit, 0.39, 0.54)
     const stationary = reduced && state === 'IDLE' && !inside && pressure === 0

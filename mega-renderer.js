@@ -12,12 +12,44 @@ function createMetal(canvas) {
   relief.width = 1040
   relief.height = 584
   const ctx = relief.getContext('2d')
-  ctx.translate(60,60)
-  ctx.scale(4,4)
-  const outline = new Path2D(document.getElementById('monogram').getAttribute('d'))
+  ctx.translate(60, 60)
+  ctx.scale(4, 4)
+  const outline = new Path2D(
+    document.getElementById('monogram').getAttribute('d'),
+  )
   ctx.fillStyle = 'white'
   ctx.filter = 'blur(34px)'
   ctx.fill(outline)
+  // Filter before differentiation so small changes in alpha cannot make
+  // sharp specular streaks jump across the curved face.
+  const { width: cols, height: rows } = relief
+  const pixels = ctx.getImageData(0, 0, cols, rows).data
+  const field = new Float32Array(cols * rows)
+  const scratch = new Float32Array(field.length)
+  for (let i = 0; i < field.length; i++) field[i] = pixels[4 * i + 3] / 255
+  for (let pass = 0; pass < 3; pass++) {
+    for (let y = 0; y < rows; y++) {
+      let sum = 0
+      for (let x = 0; x < cols; x++) {
+        const i = y * cols + x
+        sum += field[i] - (x >= 13 ? field[i - 13] : 0)
+        if (x >= 6) scratch[i - 6] = sum / 13
+      }
+    }
+    for (let x = 0; x < cols; x++) {
+      let sum = 0
+      for (let y = 0; y < rows; y++) {
+        const i = y * cols + x
+        sum += scratch[i] - (y >= 13 ? scratch[i - 13 * cols] : 0)
+        if (y >= 6) field[i - 6 * cols] = sum / 13
+      }
+    }
+  }
+  const slopes = new Float32Array(field.length * 2)
+  for (let i = 4 * cols; i < field.length - 4 * cols; i++) {
+    slopes[2 * i] = field[i - 4] - field[i + 4]
+    slopes[2 * i + 1] = field[i + 4 * cols] - field[i - 4 * cols]
+  }
   const vertex = `#version 300 es
     layout(location=0) in vec3 position;
     layout(location=1) in vec3 normal;
@@ -63,9 +95,7 @@ function createMetal(canvas) {
     uniform sampler2D relief;
     vec2 bevel(vec2 point){
       vec2 uv=(vec2(point.x,-point.y)+vec2(130.,73.))/vec2(260.,146.);
-      vec3 e=vec3(1./260.,1./146.,0.);
-      return vec2(texture(relief,uv-e.xz).a-texture(relief,uv+e.xz).a,
-                  texture(relief,uv+e.zy).a-texture(relief,uv-e.zy).a);
+      return texture(relief,uv).rg;
     }
     float panel(float v,float width,float blur){
       return 1.-smoothstep(width,width+blur,abs(v));
@@ -124,7 +154,7 @@ function createMetal(canvas) {
   const tunnelVertex = `#version 300 es
     precision highp float;
     uniform vec3 path;
-    out vec3 point;
+    out vec3 point, wallNormal;
     out float along;
     vec3 wall(float a,float z){
       float turn=a+z*.88;
@@ -142,6 +172,9 @@ function createMetal(canvas) {
       float a=6.2831853*float(x)/128.;
       float z=10.*along;
       point=wall(a,z);
+      vec3 tangent=wall(a+.002,z)-wall(a-.002,z);
+      vec3 forward=wall(a,z+.002)-wall(a,z-.002);
+      wallNormal=normalize(cross(tangent,forward));
       float u=path.z;
       float eye=mix(-7.,11.,u);
       float distance=z-eye;
@@ -157,7 +190,7 @@ function createMetal(canvas) {
   const tunnelFragment = `#version 300 es
     precision highp float;
     uniform vec3 path;
-    in vec3 point;
+    in vec3 point, wallNormal;
     in float along;
     out vec4 outColor;
     void main(){
@@ -165,7 +198,7 @@ function createMetal(canvas) {
       float eye=mix(-7.,11.,u);
       vec2 center=.22*vec2(sin(1.36*max(eye,0.)),sin(.86*max(eye,0.)));
       vec3 ray=normalize(point-vec3(center,eye));
-      vec3 n=normalize(cross(dFdx(point),dFdy(point)));
+      vec3 n=normalize(wallNormal);
       vec3 r=reflect(ray,n);
       float v=.64*r.x+.32*r.y+.44*r.z+.21*sin(4.*r.y+point.z-u*7.);
       float band=.5+.5*sin(6.5*v+2.*sin(r.y*3.+u*5.));
@@ -184,7 +217,7 @@ function createMetal(canvas) {
     quality = 1,
     slow = 0,
     last = 0
-  function link(vertex,fragment) {
+  function link(vertex, fragment) {
     const program = gl.createProgram()
     for (const [type, src] of [
       [gl.VERTEX_SHADER, vertex],
@@ -204,9 +237,9 @@ function createMetal(canvas) {
     return program
   }
   function setup() {
-    passage=link(tunnelVertex,tunnelFragment)
-    pathLocation=gl.getUniformLocation(passage,'path')
-    program=link(vertex,fragment)
+    passage = link(tunnelVertex, tunnelFragment)
+    pathLocation = gl.getUniformLocation(passage, 'path')
+    program = link(vertex, fragment)
     gl.useProgram(program)
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW)
@@ -220,9 +253,19 @@ function createMetal(canvas) {
         gl.getUniformLocation(program, name),
       ]),
     )
-    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,relief)
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RG16F,
+      cols,
+      rows,
+      0,
+      gl.RG,
+      gl.FLOAT,
+      slopes,
+    )
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     gl.enable(gl.DEPTH_TEST)
   }
   setup()
@@ -254,13 +297,18 @@ function createMetal(canvas) {
     gl.uniform3f(uniforms.focus, v.mx, v.my, v.near)
     gl.uniform1f(uniforms.shift, v.shift)
     gl.drawArrays(gl.TRIANGLES, 0, mesh.length / 6)
-    if(v.dive>.55 && v.dive<1.48){
+    if (v.dive > 0.55 && v.dive < 1.48) {
       gl.clear(gl.DEPTH_BUFFER_BIT)
       gl.enable(gl.BLEND)
-      gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+      gl.blendFuncSeparate(
+        gl.SRC_ALPHA,
+        gl.ONE_MINUS_SRC_ALPHA,
+        gl.ONE,
+        gl.ONE_MINUS_SRC_ALPHA,
+      )
       gl.useProgram(passage)
-      gl.uniform3f(pathLocation,v.w,v.h,(v.dive-.55)/.93)
-      gl.drawArrays(gl.TRIANGLES,0,128*144*6)
+      gl.uniform3f(pathLocation, v.w, v.h, (v.dive - 0.55) / 0.93)
+      gl.drawArrays(gl.TRIANGLES, 0, 128 * 144 * 6)
       gl.disable(gl.BLEND)
     }
     return true

@@ -8,7 +8,7 @@
 | spotlight.png | WhatsApp reference at 6.92 s, 576 × 1024 | Retired from About. |
 | portrait.png | Previous hero, 1122 × 1402 | Retired. The previous About section reused it. |
 | hero.webp, hero-small.webp | Retired generated portrait from the five personal references, 1122 × 1402 and 640 × 800 | Replaced with shirt.png. |
-| studio.webp, studio-small.webp | Studio photograph generated for the portfolio, 1774 × 887 and 900 × 450 | Photoshop study. Centre crop preserves the seated subject. |
+| stillness.webp | Generated black stallion portrait, 1536 × 1024 | Photoshop study, both layers. |
 | sky.png, landscape.webp | Existing illustrated night landscape, 1774 × 887 | Retired from About. |
 | m.jpg | MBizAPI-Launchable-NET6, 2400 × 1408 | Replaced the earlier preview with the newer ERP homepage. Full frame. |
 | s.jpg | SuperSprings-Products-Full, 2400 × 1408 | Recaptured the black spring and red wordmark. Full frame. |
@@ -17,7 +17,7 @@
 | v0.webp, v1.webp, v2.webp | Veltrix_Springs_Brochure_Updated.pdf, pages 1, 3 and 4 | Cover, compression and tension. All three checked against fresh PDF renders. |
 | s0.webp, s1.webp, s2.webp | Super_Springs_Blue_Theme_Updated.pdf, pages 1, 5 and 6 | Cover, automotive and retaining rings. All three checked against fresh PDF renders. |
 
-The Photoshop view uses studio.webp with a reversible color treatment and editable type visibility.
+The Photoshop view uses stillness.webp with a reversible color treatment and editable type visibility.
 
 Print previews use the complete page at 1000 × 1416. The six matching -full.webp files are 1601 × 2265 renders for inspection. Tap an enlarged image to toggle native-size zoom.
 
